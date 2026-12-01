@@ -1,0 +1,22 @@
+Minimum project duration (unlimited cores): 11
+Critical path: design -> backend -> tests -> deploy
+
+Task               Dur    ES    EF    LS    LF  Slack
+design               3     0     3     0     3      0
+backend              5     3     8     3     8      0
+frontend             4     3     7     4     8      1
+tests                2     8    10     8    10      0
+deploy               1    10    11    10    11      0
+
+Policy: fifo | cores: 2 | makespan: 11
+  Core 0: design[0-3] backend[3-8] tests[8-10] deploy[10-11]
+  Core 1: frontend[3-7]
+
+Policy: lpt | cores: 2 | makespan: 11
+  Core 0: design[0-3] backend[3-8] tests[8-10] deploy[10-11]
+  Core 1: frontend[3-7]
+
+Policy: critical | cores: 2 | makespan: 11
+  Core 0: design[0-3] backend[3-8] tests[8-10] deploy[10-11]
+  Core 1: frontend[3-7]
+
