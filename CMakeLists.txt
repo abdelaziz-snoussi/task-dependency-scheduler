@@ -12,6 +12,7 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 add_library(scheduler_lib STATIC
     src/version.cpp
     src/task_graph.cpp
+    src/critical_path.cpp
 )
 
 # Command-line executable
@@ -32,6 +33,7 @@ enable_testing()
 add_executable(scheduler_tests
     tests/test_smoke.cpp
     tests/test_graph.cpp
+    tests/test_critical_path.cpp
 )
 target_link_libraries(scheduler_tests PRIVATE scheduler_lib GTest::gtest_main)
 add_test(NAME all_tests COMMAND scheduler_tests)
