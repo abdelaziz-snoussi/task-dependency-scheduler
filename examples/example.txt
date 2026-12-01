@@ -1,0 +1,12 @@
+# Small web project
+task design 3
+task backend 5
+task frontend 4
+task tests 2
+task deploy 1
+
+dep design backend
+dep design frontend
+dep backend tests
+dep frontend tests
+dep tests deploy

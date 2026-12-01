@@ -15,6 +15,8 @@ add_library(scheduler_lib STATIC
     src/critical_path.cpp
     src/priority_policy.cpp
     src/list_scheduler.cpp
+    src/parser.cpp
+    src/report.cpp
 )
 
 # Command-line executable
@@ -37,6 +39,7 @@ add_executable(scheduler_tests
     tests/test_graph.cpp
     tests/test_critical_path.cpp
     tests/test_scheduler.cpp
+    tests/test_parser.cpp
 )
 target_link_libraries(scheduler_tests PRIVATE scheduler_lib GTest::gtest_main)
 add_test(NAME all_tests COMMAND scheduler_tests)
