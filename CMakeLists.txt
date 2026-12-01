@@ -11,6 +11,7 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 # Core library (all logic lives here, so tests and the CLI share it)
 add_library(scheduler_lib STATIC
     src/version.cpp
+    src/task_graph.cpp
 )
 
 # Command-line executable
@@ -22,11 +23,15 @@ include(FetchContent)
 FetchContent_Declare(
     googletest
     URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(scheduler_tests tests/test_smoke.cpp)
+add_executable(scheduler_tests
+    tests/test_smoke.cpp
+    tests/test_graph.cpp
+)
 target_link_libraries(scheduler_tests PRIVATE scheduler_lib GTest::gtest_main)
 add_test(NAME all_tests COMMAND scheduler_tests)
