@@ -40,6 +40,8 @@ add_executable(scheduler_tests
     tests/test_critical_path.cpp
     tests/test_scheduler.cpp
     tests/test_parser.cpp
+    tests/test_integration.cpp
+    tests/test_random.cpp
 )
 target_link_libraries(scheduler_tests PRIVATE scheduler_lib GTest::gtest_main)
 add_test(NAME all_tests COMMAND scheduler_tests)
